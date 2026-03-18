@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finz+ - Sistema de Gestión Financiera</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Login/Register Container -->
+    <div id="authContainer" class="auth-container">
+        <!-- Login Form -->
+        <div id="loginForm" class="auth-form">
+            <div class="auth-card">
+                <div class="text-center mb-4">
+                    <div class="logo-container mb-3">
+                        <div class="logo-circle">
+                            <div class="logo-inner">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 class="brand-title">Finz+</h1>
+                    <p class="brand-subtitle">Sistema de Gestión Financiera</p>
+                </div>
+
+                <form id="loginFormElement">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Usuario</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control" id="username" placeholder="Ingrese su usuario" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" id="password" placeholder="Ingrese su contraseña" required>
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="loginError" class="alert alert-danger d-none" role="alert"></div>
+
+                    <button type="submit" class="btn btn-primary w-full mb-3" id="loginBtn">
+                        <span class="btn-text">Ingresar</span>
+                        <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                    </button>
+                </form>
+
+                <div class="divider">
+                    <span>O</span>
+                </div>
+
+                <button class="btn btn-outline-success w-full mb-3" id="showRegisterBtn">
+                    <i class="bi bi-person-plus me-2"></i>Crear cuenta nueva
+                </button>
+
+                <div class="demo-credentials">
+                    <p class="mb-2"><strong>Credenciales de demostración:</strong></p>
+                    <p class="mb-1"><small>Usuario: <code>finz+</code></small></p>
+                    <p><small>Contraseña: <code>admin123</code></small></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" class="auth-form d-none">
+            <div class="auth-card register-card">
+                <div class="text-center mb-4">
+                    <div class="logo-container mb-3">
+                        <div class="logo-circle">
+                            <div class="logo-inner">
+                                <i class="bi bi-person-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 class="brand-title">Crear Cuenta</h1>
+                    <p class="brand-subtitle">Únete a Finz+ hoy mismo</p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container mb-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Paso <span id="currentStep">1</span> de 4</span>
+                        <span class="text-success small fw-bold"><span id="progressPercent">25</span>%</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" id="progressBar" style="width: 25%"></div>
+                    </div>
+                    <div class="step-indicators mt-2">
+                        <div class="step-indicator active" data-step="1">1</div>
+                        <div class="step-indicator" data-step="2">2</div>
+                        <div class="step-indicator" data-step="3">3</div>
+                        <div class="step-indicator" data-step="4">4</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Personal Info -->
+                <div id="step1" class="register-step">
+                    <h5 class="mb-3"><i class="bi bi-person me-2"></i>Información Personal</h5>
+                    <p class="text-muted mb-4">Cuéntanos quién eres para personalizar tu experiencia</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" id="firstName" placeholder="Juan" required>
+                            <div class="invalid-feedback">El nombre es requerido</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">Apellido *</label>
+                            <input type="text" class="form-control" id="lastName" placeholder="Pérez" required>
+                            <div class="invalid-feedback">El apellido es requerido</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email *</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control" id="email" placeholder="juan@ejemplo.com" required>
+                        </div>
+                        <div class="invalid-feedback">Email inválido</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Teléfono *</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                            <input type="tel" class="form-control" id="phone" placeholder="+1 234 567 8900" required>
+                        </div>
+                        <div class="invalid-feedback">El teléfono es requerido</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="birthDate" class="form-label">Fecha de Nacimiento *</label>
+                        <input type="date" class="form-control" id="birthDate" required>
+                        <div class="invalid-feedback">La fecha de nacimiento es requerida</div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Security -->
+                <div id="step2" class="register-step d-none">
+                    <h5 class="mb-3"><i class="bi bi-shield-lock me-2"></i>Seguridad de tu Cuenta</h5>
+                    <p class="text-muted mb-4">Protege tu información con una contraseña segura</p>
+                    
+                    <div class="mb-3">
+                        <label for="regPassword" class="form-label">Contraseña *</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" id="regPassword" placeholder="Mínimo 8 caracteres" required>
+                            <button class="btn btn-outline-secondary" type="button" id="toggleRegPassword">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback">La contraseña debe tener al menos 8 caracteres</div>
+                        <div class="password-requirements mt-2">
+                            <small class="text-muted">La contraseña debe contener:</small>
+                            <ul class="small mt-1">
+                                <li id="req-length"><i class="bi bi-circle"></i> Mínimo 8 caracteres</li>
+                                <li id="req-lowercase"><i class="bi bi-circle"></i> Una letra minúscula</li>
+                                <li id="req-uppercase"><i class="bi bi-circle"></i> Una letra mayúscula</li>
+                                <li id="req-number"><i class="bi bi-circle"></i> Un número</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">Confirmar Contraseña *</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" id="confirmPassword" placeholder="Repite tu contraseña" required>
+                            <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback">Las contraseñas no coinciden</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="securityQuestion" class="form-label">Pregunta de Seguridad *</label>
+                        <select class="form-select" id="securityQuestion" required>
+                            <option value="">Selecciona una pregunta</option>
+                            <option value="pet">¿Cuál era el nombre de tu primera mascota?</option>
+                            <option value="momcity">¿En qué ciudad nació tu madre?</option>
+                            <option value="movie">¿Cuál es tu película favorita?</option>
+                            <option value="school">¿Cuál fue tu primer colegio?</option>
+                            <option value="food">¿Cuál es tu comida favorita?</option>
+                        </select>
+                        <div class="invalid-feedback">Selecciona una pregunta de seguridad</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="securityAnswer" class="form-label">Respuesta de Seguridad *</label>
+                        <input type="text" class="form-control" id="securityAnswer" placeholder="Tu respuesta secreta" required>
+                        <div class="invalid-feedback">La respuesta es requerida</div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Preferences -->
+                <div id="step3" class="register-step d-none">
+                    <h5 class="mb-3"><i class="bi bi-target me-2"></i>Tus Metas Financieras</h5>
+                    <p class="text-muted mb-4">Ayúdanos a entender tus objetivos para darte recomendaciones personalizadas</p>
+                    
+                    <div class="mb-3">
+                        <label for="monthlyIncome" class="form-label">Ingresos Mensuales *</label>
+                        <select class="form-select" id="monthlyIncome" required>
+                            <option value="">Selecciona un rango</option>
+                            <option value="0-1000">Menos de $1,000</option>
+                            <option value="1000-2500">$1,000 - $2,500</option>
+                            <option value="2500-5000">$2,500 - $5,000</option>
+                            <option value="5000-7500">$5,000 - $7,500</option>
+                            <option value="7500-10000">$7,500 - $10,000</option>
+                            <option value="10000+">Más de $10,000</option>
+                        </select>
+                        <div class="invalid-feedback">Selecciona tu rango de ingresos</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">¿Cuáles son tus metas financieras? *</label>
+                        <p class="text-muted small">Selecciona todas las que apliquen</p>
+                        <div class="goals-grid">
+                            <div class="goal-item" data-goal="emergency">
+                                <i class="bi bi-shield-check"></i>
+                                <span>Fondo de emergencia</span>
+                            </div>
+                            <div class="goal-item" data-goal="retirement">
+                                <i class="bi bi-piggy-bank"></i>
+                                <span>Jubilación</span>
+                            </div>
+                            <div class="goal-item" data-goal="home">
+                                <i class="bi bi-house"></i>
+                                <span>Comprar casa</span>
+                            </div>
+                            <div class="goal-item" data-goal="education">
+                                <i class="bi bi-book"></i>
+                                <span>Educación</span>
+                            </div>
+                            <div class="goal-item" data-goal="travel">
+                                <i class="bi bi-airplane"></i>
+                                <span>Viajes</span>
+                            </div>
+                            <div class="goal-item" data-goal="investment">
+                                <i class="bi bi-graph-up-arrow"></i>
+                                <span>Inversiones</span>
+                            </div>
+                            <div class="goal-item" data-goal="debt">
+                                <i class="bi bi-credit-card"></i>
+                                <span>Pagar deudas</span>
+                            </div>
+                            <div class="goal-item" data-goal="car">
+                                <i class="bi bi-car-front"></i>
+                                <span>Comprar auto</span>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback">Selecciona al menos una meta financiera</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="preferredCurrency" class="form-label">Moneda Preferida</label>
+                        <select class="form-select" id="preferredCurrency">
+                            <option value="USD">USD - Dólar Americano</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="MXN">MXN - Peso Mexicano</option>
+                            <option value="ARS">ARS - Peso Argentino</option>
+                            <option value="COP">COP - Peso Colombiano</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="notifications" checked>
+                            <label class="form-check-label" for="notifications">
+                                Quiero recibir notificaciones sobre mis finanzas
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Confirmation -->
+                <div id="step4" class="register-step d-none">
+                    <h5 class="mb-3"><i class="bi bi-check-circle me-2"></i>Revisa y Confirma</h5>
+                    <p class="text-muted mb-4">Último paso para unirte a Finz+</p>
+                    
+                    <div class="summary-card bg-light p-3 mb-4">
+                        <h6 class="mb-3">Resumen de tu Información</h6>
+                        <div class="row">
+                            <div class="col-6">
+                                <small class="text-muted">Nombre:</small>
+                                <p class="mb-2 fw-bold" id="summaryName">-</p>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted">Email:</small>
+                                <p class="mb-2 fw-bold" id="summaryEmail">-</p>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted">Teléfono:</small>
+                                <p class="mb-2 fw-bold" id="summaryPhone">-</p>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted">Fecha Nacimiento:</small>
+                                <p class="mb-2 fw-bold" id="summaryBirthDate">-</p>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-muted">Metas Financieras:</small>
+                            <div id="summaryGoals" class="mt-2">
+                                <!-- Goals will be added dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="termsAccepted" required>
+                            <label class="form-check-label" for="termsAccepted">
+                                Acepto los <a href="#" class="text-success text-decoration-none">Términos y Condiciones</a> de Finz+
+                            </label>
+                            <div class="invalid-feedback">Debes aceptar los términos y condiciones</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="privacyAccepted" required>
+                            <label class="form-check-label" for="privacyAccepted">
+                                He leído y acepto la <a href="#" class="text-success text-decoration-none">Política de Privacidad</a>
+                            </label>
+                            <div class="invalid-feedback">Debes aceptar la política de privacidad</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="marketingAccepted">
+                            <label class="form-check-label" for="marketingAccepted">
+                                Quiero recibir consejos financieros y promociones (opcional)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-shield-check me-2"></i>
+                            <div>
+                                <strong>Tus datos están seguros con nosotros</strong>
+                                <div class="small">Utilizamos encriptación de nivel bancario para proteger tu información financiera.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-outline-secondary" id="prevBtn">
+                        <i class="bi bi-arrow-left me-2"></i><span id="prevBtnText">Volver al Login</span>
+                    </button>
+                    <button type="button" class="btn btn-success" id="nextBtn">
+                        <span id="nextBtnText">Siguiente</span><i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div id="dashboardContainer" class="d-none">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="#" id="dashboardLogo">
+                    <div class="logo-circle me-2">
+                        <div class="logo-inner">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                    </div>
+                    <span class="fw-bold">Finz+</span>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-page="overview">
+                                <i class="bi bi-speedometer2 me-1"></i> Resumen
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-page="savings">
+                                <i class="bi bi-piggy-bank me-1"></i> Ahorros
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-page="budgets">
+                                <i class="bi bi-wallet2 me-1"></i> Presupuestos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-page="transactions">
+                                <i class="bi bi-list-ul me-1"></i> Transacciones
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <div class="d-flex align-items-center">
+                        <span class="badge bg-light text-success me-3" id="currentMonth">Enero 2024</span>
+                        <button class="btn btn-outline-light btn-sm me-2" id="logoutBtn">
+                            <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container mt-4">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="mb-1" id="pageTitle">Dashboard Financiero</h2>
+                        <p class="text-muted mb-0" id="pageSubtitle">Gestiona tus finanzas de manera inteligente</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-secondary" id="filterBtn">
+                            <i class="bi bi-funnel me-1"></i> Filtrar
+                        </button>
+                        <button class="btn btn-success" id="addTransactionBtn">
+                            <i class="bi bi-plus-circle me-1"></i> Nueva Transacción
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="row mb-4" id="summaryCards">
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="card bg-gradient-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title mb-1">Total Ahorrado</h6>
+                                        <h3 class="mb-0" id="totalSaved">$6,500</h3>
+                                        <small>+12.5% vs mes anterior</small>
+                                    </div>
+                                    <i class="bi bi-piggy-bank fs-2 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="card bg-gradient-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title mb-1">Meta Total</h6>
+                                        <h3 class="mb-0" id="totalGoals">$9,500</h3>
+                                        <small>68.4% completado</small>
+                                    </div>
+                                    <i class="bi bi-target fs-2 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="card bg-gradient-info text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title mb-1">Presupuesto Mensual</h6>
+                                        <h3 class="mb-0" id="monthlyBudget">$2,300</h3>
+                                        <small>$2,335 gastado</small>
+                                    </div>
+                                    <i class="bi bi-wallet2 fs-2 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="card bg-gradient-warning text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title mb-1">Disponible</h6>
+                                        <h3 class="mb-0" id="available">-$35</h3>
+                                        <small>-1.5% restante</small>
+                                    </div>
+                                    <i class="bi bi-graph-up-arrow fs-2 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Alerts -->
+                <div class="row mb-4" id="alertsSection">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-bell me-2"></i>
+                                    <h5 class="mb-0">Alertas Inteligentes</h5>
+                                    <span class="badge bg-danger ms-2" id="alertCount">3 nuevas</span>
+                                </div>
+                                <button class="btn btn-sm btn-outline-secondary" id="toggleAlerts">
+                                    Ver todas
+                                </button>
+                            </div>
+                            <div class="card-body" id="alertsContainer">
+                                <!-- Alerts will be dynamically added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Content Area -->
+                <div id="contentArea">
+                    <!-- Content will be dynamically loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Transaction Modal -->
+    <div class="modal fade" id="transactionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-plus-circle me-2"></i>Nueva Transacción
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="transactionForm">
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Transacción</label>
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="transactionType" id="typeExpense" value="expense" checked>
+                                <label class="btn btn-outline-danger" for="typeExpense">
+                                    <i class="bi bi-arrow-down-circle me-1"></i> Gasto
+                                </label>
+                                
+                                <input type="radio" class="btn-check" name="transactionType" id="typeIncome" value="income">
+                                <label class="btn btn-outline-success" for="typeIncome">
+                                    <i class="bi bi-arrow-up-circle me-1"></i> Ingreso
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="transactionDescription" class="form-label">Descripción</label>
+                            <input type="text" class="form-control" id="transactionDescription" placeholder="Ej: Supermercado, Salario..." required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="transactionAmount" class="form-label">Monto</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control" id="transactionAmount" step="0.01" placeholder="0.00" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="transactionCategory" class="form-label">Categoría</label>
+                            <select class="form-select" id="transactionCategory" required>
+                                <option value="">Selecciona una categoría</option>
+                                <option value="Alimentación">🍔 Alimentación</option>
+                                <option value="Transporte">🚗 Transporte</option>
+                                <option value="Vivienda">🏠 Vivienda</option>
+                                <option value="Salud">🏥 Salud</option>
+                                <option value="Educación">📚 Educación</option>
+                                <option value="Entretenimiento">🎮 Entretenimiento</option>
+                                <option value="Ropa">👕 Ropa</option>
+                                <option value="Servicios">💡 Servicios</option>
+                                <option value="Regalos">🎁 Regalos</option>
+                                <option value="Ingresos">💰 Ingresos</option>
+                                <option value="Otros">📦 Otros</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="transactionDate" class="form-label">Fecha</label>
+                            <input type="date" class="form-control" id="transactionDate" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="transactionNotes" class="form-label">Notas (Opcional)</label>
+                            <textarea class="form-control" id="transactionNotes" rows="2" placeholder="Añade notas adicionales..."></textarea>
+                        </div>
+
+                        <!-- Preview -->
+                        <div id="transactionPreview" class="alert alert-light d-none">
+                            <h6>Vista Previa</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong id="previewDescription">-</strong>
+                                    <div class="text-muted small" id="previewCategory">-</div>
+                                </div>
+                                <div class="text-end">
+                                    <strong id="previewAmount" class="fs-5">-</strong>
+                                    <div class="text-muted small" id="previewDate">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" id="saveTransactionBtn">
+                        <i class="bi bi-check-circle me-1"></i> Agregar Transacción
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Modal -->
+    <div class="modal fade" id="filterModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-funnel me-2"></i>Filtrar Transacciones
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="filterForm">
+                        <div class="mb-3">
+                            <label for="filterSearch" class="form-label">Buscar</label>
+                            <input type="text" class="form-control" id="filterSearch" placeholder="Buscar por descripción...">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tipo</label>
+                            <select class="form-select" id="filterType">
+                                <option value="all">Todos los tipos</option>
+                                <option value="expense">Gastos</option>
+                                <option value="income">Ingresos</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Categoría</label>
+                            <select class="form-select" id="filterCategory">
+                                <option value="all">Todas las categorías</option>
+                                <option value="Alimentación">Alimentación</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Vivienda">Vivienda</option>
+                                <option value="Salud">Salud</option>
+                                <option value="Educación">Educación</option>
+                                <option value="Entretenimiento">Entretenimiento</option>
+                                <option value="Ropa">Ropa</option>
+                                <option value="Servicios">Servicios</option>
+                                <option value="Regalos">Regalos</option>
+                                <option value="Ingresos">Ingresos</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Rango de Fechas</label>
+                            <select class="form-select" id="filterDateRange">
+                                <option value="all">Todas las fechas</option>
+                                <option value="today">Hoy</option>
+                                <option value="week">Esta semana</option>
+                                <option value="month">Este mes</option>
+                                <option value="year">Este año</option>
+                                <option value="custom">Personalizado</option>
+                            </select>
+                        </div>
+
+                        <div id="customDateRange" class="row d-none">
+                            <div class="col-6 mb-3">
+                                <label for="filterStartDate" class="form-label">Fecha Inicio</label>
+                                <input type="date" class="form-control" id="filterStartDate">
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label for="filterEndDate" class="form-label">Fecha Fin</label>
+                                <input type="date" class="form-control" id="filterEndDate">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Rango de Montos</label>
+                            <div class="row">
+                                <div class="col-6">
+                                    <input type="number" class="form-control" id="filterMinAmount" placeholder="Mínimo">
+                                </div>
+                                <div class="col-6">
+                                    <input type="number" class="form-control" id="filterMaxAmount" placeholder="Máximo">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Filters -->
+                        <div id="activeFilters" class="d-none">
+                            <label class="form-label">Filtros Activos</label>
+                            <div id="activeFiltersList" class="d-flex flex-wrap gap-2">
+                                <!-- Active filters will be shown here -->
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" id="clearFiltersBtn">
+                        <i class="bi bi-x-circle me-1"></i> Limpiar Filtros
+                    </button>
+                    <button type="button" class="btn btn-success" id="applyFiltersBtn">
+                        <i class="bi bi-check-circle me-1"></i> Aplicar Filtros
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
